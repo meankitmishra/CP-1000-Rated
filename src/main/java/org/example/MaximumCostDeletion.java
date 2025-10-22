@@ -1,0 +1,102 @@
+//package org.example;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+public class MaximumCostDeletion {
+    public static void main(String[] args) {
+        FastReader in  = new FastReader();
+        int t = in.nextInt();
+        while (t-- > 0) {
+            int n = in.nextInt();
+            int a = in.nextInt();
+            int b = in.nextInt();
+
+            String s = in.next();
+            long ans = 0;
+            if(b<0){
+                int count1 = 0;
+                int count0 = 0;
+                if (s.charAt(0) == '0') {
+                    count0 = 1;
+                } else {
+                    count1 = 1;
+                }
+                for(int i = 1;i<n;i++){
+                    if(s.charAt(i)=='1'&& s.charAt(i-1)=='0'){
+                        count1++;
+                    }else if(s.charAt(i)=='0'&& s.charAt(i-1)=='1'){
+                        count0++;
+                    }
+                }
+                int min = Math.min(count0,count1)+1;
+
+                ans+= (long) a*n + (long)b*min;
+
+            }else{
+                ans = ((long)a*(long)n) + ((long)n*(long)b);
+            }
+            System.out.println(ans);
+
+        }
+    }
+    // fast i-o
+    static class FastReader{
+        BufferedReader br;
+        StringTokenizer st;
+
+        public FastReader(){
+            this.br = new BufferedReader(new InputStreamReader(System.in));
+        }
+
+        //
+        String next(){
+            while(st == null || !st.hasMoreElements()){
+                try{
+                    st = new StringTokenizer(br.readLine());
+                }catch(IOException e){
+                    e.printStackTrace();
+                }
+            }
+            return st.nextToken();
+        }
+
+        int  nextInt(){
+            return Integer.parseInt(next());
+        }
+
+        long nextLong(){
+            return Long.parseLong(next());
+        }
+
+        double nextDouble(){
+            return Double.parseDouble(next());
+        }
+
+        String nextLine(){
+            String str = "";
+            try {
+                if (st.hasMoreTokens()) {
+                    str = st.nextToken("\n");
+                } else {
+                    str = br.readLine();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return str;
+        }
+
+        int[]  nextIntArr(int n){
+            int[] arr = new int[n];
+            for (int i = 0; i < n; i++) {
+
+                arr[i] = nextInt();
+            }
+            return arr;
+        }
+
+    }
+}
